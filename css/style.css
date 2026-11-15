@@ -1,98 +1,333 @@
+/* ============================================
+   NITIBREW Cafe color palette (from my proposal)
+   Coffee Bean Brown : #3B2314
+   Tribal Red        : #A63A28
+   Golden Yellow     : #D9A441
+   Forest Green      : #3F5E3A
+   Soft White        : #FFFAF3
+   Natural Cream     : #F4E8D3
+   Charcoal Black    : #222222
+   Fonts: Merriweather (headings), Poppins (body)
+   ============================================ */
 
-
-.Parent {
-    background-color: wheat;
-    font-family: "Cormorant Garamond", popins;
-    display: flex;                    
-    justify-content: space-between;   
-    align-items: center;              
-    padding: 10px 40px;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
+body {
+    margin: 0;
+    background-color: #F4E8D3;
+    color: #222222;
+    font-family: "Poppins", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: "Merriweather", Georgia, serif;
+    color: #3B2314;
+}
+
+
+h2::after {
+    content: "—— ◆ ——";
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #D9A441;
+}
+
+
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #3B2314;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
 
 .logo {
     display: flex;
     align-items: center;
-    font-family: Arial;
-    color: white;
+    gap: 12px;
+    color: #FFFAF3;
+    font-family: "Merriweather", Georgia, serif;
+    font-size: 22px;
 }
 
-img {
-    width: 50px;
-    height: 50px;
+.logo p {
+    margin: 0;
 }
 
 
-.nav {
-    font-family: Arial;
+.logo img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: contain;
+    background-color: #FFFAF3;
+    border: 3px solid #D9A441;
 }
 
-.nav a {
-    color: white;
-    text-decoration: none;  
-    margin: 0 10px;  
-            
+nav a {
+    display: inline-block;
+    margin: 5px 10px;
+    color: #FFFAF3;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
 }
 
+nav a:hover {
+    border-bottom: 2px solid #D9A441;
+}
+
+
+
+.pattern-band {
+    height: 48px;
+    background-color: #3B2314;
+    background-image: url("../images/pattern.png");
+    background-size: 96px 48px;
+    background-repeat: repeat-x;
+}
+
+
+
+.btn,
+.btn-outline {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    transition: 0.3s;
+}
 
 .btn {
-    background-color: #d8b56e;
-    color: #1a1e3a;
-    font-family: Arial;
-    text-decoration: none;
-    padding: 10px 20px;
-    border-radius: 25px;     
+    background-color: #A63A28;
+    color: #FFFAF3;
+    border: 2px solid #A63A28;
 }
 
 .btn-outline {
-    color: white;
-    font-family: Arial;
-    text-decoration: none;
-    border: 2px solid white;
-    padding: 8px 20px;
-    border-radius: 25px;
-    margin-left: 10px;
+    color: #FFFAF3;
+    border: 2px solid #FFFAF3;
 }
 
-body {
-    margin: 0;           
+
+.btn:hover,
+.btn-outline:hover {
+    background-color: #D9A441;
+    border-color: #D9A441;
+    color: #3B2314;
+    transform: translateY(-3px);
 }
 
-.main {
-    position: relative;
-    z-index: 0;
-    background-color: #1a1e3a;
-    color: white;
-    padding: 100px 80px;
-    box-sizing: border-box;
+
+
+section {
+    padding: 70px 5%;
 }
 
-.bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.3;
-    z-index: -1;
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 90px 5%;
+    color: #FFFAF3;
+    background-color: #3B2314;
 }
 
-.content {
-    position: relative;
+.hero-text {
+    flex: 1 1 320px;
 }
 
-.main h3 {
-    color: #d8b56e;
-    font-family: Arial;
+.tagline {
+    display: inline-block;
+    margin: 0 0 15px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #D9A441;
+    font-size: 13px;
+    letter-spacing: 3px;
 }
 
-.main h1 {
-    font-family: "Cormorant Garamond", serif;
+.hero h1 {
+    margin: 0 0 10px;
+    color: #FFFAF3;
     font-size: 48px;
 }
 
-.main p {
-    font-family: Arial;
-    margin-bottom: 30px;
+.hero p {
+    margin: 0 0 25px;
+    font-size: 18px;
+}
+
+.hero .tagline {
+    font-size: 13px;
+    margin-bottom: 15px;
+    animation: fadeIn 1.5s both;
+}
+
+.about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    background-color: #FFFAF3;
+}
+
+.about-text {
+    flex: 2 1 320px;
+}
+
+.about-text p {
+    max-width: 600px;
+}
+
+.about-pattern {
+    flex: 1 1 200px;
+    min-height: 260px;
+    border: 6px solid #3B2314;
+    box-shadow: 12px 12px 0 #A63A28;
+    background-image: url("../images/shop.png");
+    background-size: cover;
+    background-position: center;
+}
+
+blockquote {
+    margin: 25px 0;
+    padding-left: 15px;
+    border-left: 5px solid #3F5E3A;
+    color: #3B2314;
+    font-style: italic;
+}
+
+
+.features {
+    background-color: #3F5E3A;
+    text-align: center;
+}
+
+.features h2 {
+    color: #FFFAF3;
+}
+
+.feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.feature {
+    flex: 1 1 220px;
+    padding: 25px;
+    background-color: #FFFAF3;
+    border-top: 6px solid #A63A28;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.feature h3 {
+    margin-top: 0;
+}
+
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 50px 5% 30px;
+    background-color: #3B2314;
+    color: #FFFAF3;
+}
+
+footer div {
+    flex: 1 1 220px;
+}
+
+footer h3 {
+    margin-top: 0;
+    color: #FFFAF3;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+    color: #FFFAF3;
+}
+
+footer a:hover {
+    color: #D9A441;
+}
+
+.copyright {
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #A63A28;
+    text-align: center;
+    font-size: 14px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.hero h1 {
+    animation: fadeIn 1.5s 0.3s both;
+}
+
+.hero p {
+    animation: fadeIn 1.5s 0.8s both;
+}
+
+.hero-buttons {
+    animation: fadeIn 1.5s 1.3s both;
+}
+
+
+@keyframes scrollFade {
+    0%        { opacity: 0; }
+    30%, 70%  { opacity: 1; }
+    100%      { opacity: 0; }
+}
+
+@supports (animation-timeline: view()) {
+    .reveal {
+        animation: scrollFade linear both;
+        animation-timeline: view();
+    }
+}
+
+
+.coffee {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    background: radial-gradient(circle, rgba(217, 164, 65, 0.35), transparent 65%);
+}
+
+@media (max-width: 650px) {
+    .coffee {
+        margin: 0 auto;
+    }
 }
