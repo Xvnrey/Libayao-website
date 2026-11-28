@@ -609,3 +609,14 @@ button {
     border-radius: 12px;
 }
 
+.about { padding: 70px 5%; }
+
+.story-block {
+    max-width: 800px;
+    margin-bottom: 35px;
+    padding-left: 20px;
+    border-left: 4px solid #D9A441;
+}
+
+.story-block h3 { margin: 0 0 5px; }
+.story-block p { margin: 0; }
