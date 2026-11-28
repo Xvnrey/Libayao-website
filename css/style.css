@@ -59,6 +59,7 @@ header {
     color: #FFFAF3;
     font-family: "Merriweather", Georgia, serif;
     font-size: 22px;
+    text-decoration: none;
 }
 
 .logo p {
@@ -145,6 +146,7 @@ section {
     gap: 30px;
     padding: 90px 5%;
     color: #FFFAF3;
+    background-color: #3B2314;
 }
 
 .hero-text {
@@ -197,7 +199,9 @@ section {
     background-color: #FFFAF3;
 }
 
-
+.about-text {
+    flex: 2 1 320px;
+}
 
 .about-text p {
     max-width: 600px;
@@ -334,5 +338,44 @@ footer a:hover {
 @media (max-width: 650px) {
     .coffee {
         margin: 0 auto;
+    }
+}
+
+.menu-toggle {
+    display: none;
+    padding: 2px 12px;
+    border: 2px solid #FFFAF3;
+    border-radius: 8px;
+    background: none;
+    color: #FFFAF3;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 850px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    nav.open {
+        display: flex;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 0;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 250, 243, 0.2);
+    }
+
+    nav .btn {
+        margin: 12px 0 5px;
+        text-align: center;
     }
 }
