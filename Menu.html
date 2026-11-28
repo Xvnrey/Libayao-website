@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | NITIBREW</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header: logo and menu -->
+    <header>
+        <a class="logo" href="index.html">
+            <img src="images/images.jpg" alt="logo">
+            <p>NITIBREW</p>
+        </a>
+
+        <!-- the ☰ button (only shows on phones) -->
+        <button class="menu-toggle" id="menu-button" onclick="toggleMenu()">☰</button>
+
+        <nav id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="menu.html" class="active">Menu</a>
+            <a href="beans.html">Beans</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+
+            <!-- Order Now goes down to the cart -->
+            <a href="#cart" class="btn">Order Now</a>
+        </nav>
+    </header>
+    <div class="pattern-band"></div>
+
+    <!-- Page title -->
+    <section class="page-title">
+        <h1>Menu</h1>
+        <p>Hot and cold drinks, and food to go with them.</p>
+    </section>
+    <div class="pattern-band"></div>
+
+    <main>
+        <!-- NOTE: the names and prices below are SAMPLES. Change them to your real menu.
+             The emoji in each card (like ☕) can be replaced with a real photo:
+             <img class="pic" src="images/your-photo.jpg" alt="..."> -->
+        <section>
+            <h2>Hot Coffee</h2>
+            <div class="product-list">
+                <div class="product">
+                    <div class="pic">☕</div>
+                    <h3>Nitibrew Brewed Coffee</h3>
+                    <p>Our signature cup, brewed from Bukidnon beans.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱85</span>
+                        <button class="add-btn" onclick="addToCart('Nitibo Brewed Coffee', 80)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">☕</div>
+                    <h3>Sikwati</h3>
+                    <p>A Warm Cocoa Drink.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱85</span>
+                        <button class="add-btn" onclick="addToCart('Americano', 90)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">☕</div>
+                    <h3>Ginger Tea</h3>
+                    <p>Warm 100% Ginger Tea with many benfits.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱85</span>
+                        <button class="add-btn" onclick="addToCart('Cafe Latte', 110)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <h2>Cold Drinks</h2>
+            <div class="product-list">
+                <div class="product">
+                    <div class="pic">🧊</div>
+                    <h3>Nitibrew Cold Brew</h3>
+                    <p>Cold brewed coffee over ice.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱85</span>
+                        <button class="add-btn" onclick="addToCart('Iced Coffee', 100)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🧊</div>
+                    <h3>Kalamansi <i> with Honey</i></h3>
+                    <p>Espresso, cold milk and ice.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱85</span>
+                        <button class="add-btn" onclick="addToCart('Iced Latte', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🧊</div>
+                    <h3>Cucumber <i>with Kalamansi and Honey</i></h3>
+                    <p>Rich chocolate drink over ice.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱109</span>
+                        <button class="add-btn" onclick="addToCart('Iced Chocolate', 100)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🧊</div>
+                    <h3>Passion Fruit</h3>
+                    <p>Rich chocolate drink over ice.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱89</span>
+                        <button class="add-btn" onclick="addToCart('Iced Chocolate', 100)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🧊</div>
+                    <h3>Lemon Sparkle</h3>
+                    <p>Rich chocolate drink over ice.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱85</span>
+                        <button class="add-btn" onclick="addToCart('Iced Chocolate', 100)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🧊</div>
+                    <h3>Matcha</h3>
+                    <p>Rich chocolate drink over ice.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱85</span>
+                        <button class="add-btn" onclick="addToCart('Iced Chocolate', 100)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🧊</div>
+                    <h3>Caramel</h3>
+                    <p>Rich chocolate drink over ice.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱85</span>
+                        <button class="add-btn" onclick="addToCart('Iced Chocolate', 100)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <h2>Food</h2>
+            <div class="product-list">
+                <div class="product">
+                    <div class="pic">🥐</div>
+                    <h3>Pork Longsilog</h3>
+                    <p>A soft slice, great with coffee.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱69</span>
+                        <button class="add-btn" onclick="addToCart('Banana Bread', 70)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥐</div>
+                    <h3>Pork Chopsilog</h3>
+                    <p>Buttery and freshly baked.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱69</span>
+                        <button class="add-btn" onclick="addToCart('Croissant', 80)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Pork Tapsilog</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱69</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Chicken Hotsilog</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱69</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Chicken Longsilog</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱69</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Tuna Tocilog</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱69</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Tuna Longsilog</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱69</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <h2>Kakanin</h2>
+            <div class="product-list">
+                <div class="product">
+                    <div class="pic">🥐</div>
+                    <h3>Suman</h3>
+                    <p>A soft slice, great with coffee.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱7</span>
+                        <button class="add-btn" onclick="addToCart('Banana Bread', 70)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥐</div>
+                    <h3>Puto</h3>
+                    <p>Buttery and freshly baked.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱7</span>
+                        <button class="add-btn" onclick="addToCart('Croissant', 80)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Lubid-lubid</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱15</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Binaki</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱20</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Cashew Nuts</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱60</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <h2>Food (Solo)</h2>
+            <div class="product-list">
+                <div class="product">
+                    <div class="pic">🥐</div>
+                    <h3>Beef Burger</h3>
+                    <p>A soft slice, great with coffee.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱44</span>
+                        <button class="add-btn" onclick="addToCart('Banana Bread', 70)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥐</div>
+                    <h3>Fries</h3>
+                    <p>Buttery and freshly baked.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱50</span>
+                        <button class="add-btn" onclick="addToCart('Croissant', 80)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Tuna Sandwich</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱54</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Taco</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱84</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <h2>Combo</h2>
+            <div class="product-list">
+                <div class="product">
+                    <div class="pic">🥐</div>
+                    <h3>Burgers and Fries</h3>
+                    <p>A soft slice, great with coffee.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱84</span>
+                        <button class="add-btn" onclick="addToCart('Banana Bread', 70)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥐</div>
+                    <h3>Taco</h3>
+                    <p>Buttery and freshly baked.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱129</span>
+                        <button class="add-btn" onclick="addToCart('Croissant', 80)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <h2>Shakes</h2>
+            <div class="product-list">
+                <div class="product">
+                    <div class="pic">🥐</div>
+                    <h3>Avocado Shake</h3>
+                    <p>A soft slice, great with coffee.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱120</span>
+                        <button class="add-btn" onclick="addToCart('Banana Bread', 70)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥐</div>
+                    <h3>Guyabano Shake</h3>
+                    <p>Buttery and freshly baked.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱120</span>
+                        <button class="add-btn" onclick="addToCart('Croissant', 80)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Durian Shake</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱120</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Mango Shake</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱120</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Watermelon Shake</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱120</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Blueberry Shake</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱95</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="pic">🥪</div>
+                    <h3>Strawberry Shake</h3>
+                    <p>Ask our staff for today's filling.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱95</span>
+                        <button class="add-btn" onclick="addToCart('Sandwich', 120)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+    
+
+        <!-- ===== Your cart ===== -->
+        <section class="cart" id="cart">
+            <h2>Your Cart</h2>
+
+            <!-- the items are added here by script.js -->
+            <div id="cart-items"></div>
+
+            <p class="cart-total">Total: <span id="cart-total">₱0</span></p>
+
+            <!-- this button opens the checkout form below -->
+            <button class="btn" onclick="showCheckout()">Order Now</button>
+
+            <!-- ===== Checkout (hidden until you press Order Now) ===== -->
+            <div class="checkout" id="checkout">
+
+                <h3>Your Details</h3>
+                <label>Your name</label>
+                <input type="text" id="customer-name">
+
+                <label>Phone number</label>
+                <input type="text" id="customer-phone">
+
+                <h3>How do you want to get your order?</h3>
+                <label class="choice">
+                    <input type="radio" name="delivery" value="Pick up at the cafe" checked onclick="showAddress()">
+                    Pick up at the cafe
+                </label>
+                <label class="choice">
+                    <input type="radio" name="delivery" value="Delivery" onclick="showAddress()">
+                    Delivery <strong>Only within Valencia City Bukidnon</strong>
+                </label>
+
+                <!-- the address box only shows when you choose Delivery -->
+                <div id="address-box">
+                    <label>Delivery address</label>
+                    <textarea id="customer-address" rows="3"></textarea>
+                </div>
+
+                <h3>How do you want to pay?</h3>
+                <!-- change these to the payments your cafe really accepts -->
+                <label class="choice">
+                    <input type="radio" name="payment" value="Cash" checked>
+                    Cash
+                </label>
+                <label class="choice">
+                    <input type="radio" name="payment" value="GCash">
+                    GCash
+                </label>
+
+                <button class="btn" onclick="placeOrder()">Place Order</button>
+            </div>
+        </section>
+    </main>
+
+    <div class="pattern-band"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            <h3>Visit Us</h3>
+            <p>Mabini-Corner-Pepito Street, Valencia City, Bukidnon</p>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p>Phone number: 0935 564 2238</p>
+            <p>Email: <a href="mailto:nitibrew@gmail.com">nitibrew@gmail.com</a></p>
+            <p><a href="https://www.facebook.com/nitibrewcafe/">Facebook</a></p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <p><a href="index.html">Home</a> | <a href="menu.html">Menu</a> | <a href="beans.html">Beans</a></p>
+            <p><a href="gallery.html">Gallery</a> | <a href="about.html">About Us</a> | <a href="contact.html">Contact</a></p>
+        </div>
+        <p class="copyright">&copy; 2026 NITIBREW Cafe. Developed by Humphrey Derek C. Libayao</p>
+    </footer>
+
+    <!-- round cart button (bottom right). It goes down to the cart. -->
+    <a href="#cart" class="cart-btn">🛒 <span id="cart-count">0</span></a>
+
+    <!-- the phone menu code and the cart code -->
+    <script src="js/nav.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
