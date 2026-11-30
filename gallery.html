@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | NITIBREW</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <a class="logo" href="index.html">
+            <img src="images/images.jpg" alt="logo">
+            <p>NITIBREW</p>
+        </a>
+
+        <!-- the ☰ button (only shows on phones) -->
+        <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+
+        <nav id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="beans.html">Beans</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+
+            <a href="menu.html" class="btn">Order Now</a>
+        </nav>
+    </header>
+    <div class="pattern-band"></div>
+
+    <!-- Page title -->
+    <section class="page-title">
+        <img class="bg" src="images/shop.png" alt="">
+        <h1>Gallery</h1>
+        <p>Photos and videos from NITIBREW Cafe.</p>
+    </section>
+    <div class="pattern-band"></div>
+
+    <main>
+        <section class="split">
+            <div class="split-text">
+                <h2>Take a Look Around</h2>
+                <p>Here are some photos and videos of our cafe, our drinks, our food and the Bukidnon beans we use. Click any photo or video to see it bigger.</p>
+                <a href="menu.html" class="btn">See the Menu</a>
+            </div>
+
+            <img class="split-media clickable" src="images/bbq.jpg" alt="The NITIBREW Cafe sign" onclick="openPhoto(this)">
+        </section>
+        <section class="all-photos">
+            <h2>Our Photos and Videos</h2>
+            <div class="filters">
+                <button class="filter-btn active" onclick="showCategory('all', this)">All</button>
+                <button class="filter-btn" onclick="showCategory('cafe', this)">Cafe</button>
+                <button class="filter-btn" onclick="showCategory('drinks', this)">Drinks</button>
+                <button class="filter-btn" onclick="showCategory('food', this)">Food</button>
+                <button class="filter-btn" onclick="showCategory('beans', this)">Beans</button>
+            </div>
+            <div class="gallery">
+                <div class="photo cafe">
+                    <img src="images/Afternoon.jpg" alt="The cafe at night" onclick="openPhoto(this)">
+                    <p class="caption">The cafe at Afternoon</p>
+                </div>
+                <div class="photo cafe">
+                    <img src="images/BurgerCombo.png" alt="The cafe at night" onclick="openPhoto(this)">
+                    <p class="caption">Burger Combo </p>
+                </div>
+                <div class="photo cafe">
+                    <img src="images/Night.jpg" alt="The cafe at night" onclick="openPhoto(this)">
+                    <p class="caption">The cafe at night</p>
+                </div>
+                <div class="photo cafe">
+                    <img src="images/sign.jpg" alt="Inside the cafe" onclick="openPhoto(this)">
+                    <p class="caption">Sign of the cafe</p>
+                </div>
+                <div class="photo cafe">
+                    <img src="images/corner.jpg" alt="Our cafe corner" onclick="openPhoto(this)">
+                    <p class="caption">Our cafe corner</p>
+                </div>
+                <div class="photo cafe">
+                    <img src="images/bbq.jpg" alt="Come and sit with us" onclick="openPhoto(this)">
+                    <p class="caption">Come and sit with us with bbq</p>
+                </div>
+                <div class="photo drinks">
+                    <img src="images/coffee Nitibrew.png" alt="Nitibrew Brewed Coffee" onclick="openPhoto(this)">
+                    <p class="caption">Nitibrew Brewed Coffee</p>
+                </div>
+                <div class="photo drinks">
+                    <img src="images/iced coffee.png" alt="Nitibrew Cold Brew" onclick="openPhoto(this)">
+                    <p class="caption">Nitibrew Cold Brew</p>
+                </div>
+                <div class="photo drinks">
+                    <img src="images/Matcha.jpg" alt="Matcha" onclick="openPhoto(this)">
+                    <p class="caption">Matcha</p>
+                </div>
+                <div class="photo drinks">
+                    <img src="images/Lemon Sparkle.jpg" alt="Lemon Sparkle" onclick="openPhoto(this)">
+                    <p class="caption">Lemon Sparkle</p>
+                </div>
+                <div class="photo food">
+                    <img src="images/Pork Longsilog.png" alt="Pork Longsilog" onclick="openPhoto(this)">
+                    <p class="caption">Pork Longsilog</p>
+                </div>
+                <div class="photo food">
+                    <img src="images/Suman.jpg" alt="Suman" onclick="openPhoto(this)">
+                    <p class="caption">Suman</p>
+                </div>
+                <div class="photo food">
+                    <img src="images/Binaki.png" alt="Binaki" onclick="openPhoto(this)">
+                    <p class="caption">Binaki</p>
+                </div>
+                <div class="photo food">
+                    <img src="images/TacoSolo.png" alt="Taco" onclick="openPhoto(this)">
+                    <p class="caption">Taco</p>
+                </div>
+                <div class="photo beans">
+                    <img src="images/groundbeans.jpg" alt="Bukidnon coffee beans" onclick="openPhoto(this)">
+                    <p class="caption">Bukidnon coffee beans</p>
+                </div>
+                <div class="photo beans">
+                    <img src="images/grow.jpg" alt="Coffee from the highlands" onclick="openPhoto(this)">
+                    <p class="caption">Coffee from the highlands</p>
+                </div>
+                <div class="photo beans">
+                    <img src="images/Roasted.jpg" alt="Roasting the beans" onclick="openPhoto(this)">
+                    <p class="caption">Roasting the beans</p>
+                </div>
+                <div class="photo beans">
+                    <img src="images/brewed.jpg" alt="Brewing a cup" onclick="openPhoto(this)">
+                    <p class="caption">Brewing a cup</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="banner">
+            <h2>Share Your Photos</h2>
+            <p>Visited NITIBREW Cafe? Take a photo or a video of your cup and tag us on Facebook. We would love to see it.</p>
+            <a href="https://www.facebook.com/nitibrewcafe/" class="btn-outline">Go to our Facebook page</a>
+        </section>
+
+    </main>
+
+    <div class="pattern-band"></div>
+    <footer>
+        <div>
+            <h3>Visit Us</h3>
+            <p>Mabini-Corner-Pepito Street, Valencia City, Bukidnon</p>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p>Phone number: 0935 564 2238</p>
+            <p>Email: <a href="mailto:nitibrew@gmail.com">nitibrew@gmail.com</a></p>
+            <p><a href="https://www.facebook.com/nitibrewcafe/">Facebook</a></p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <p><a href="index.html">Home</a> | <a href="menu.html">Menu</a> | <a href="beans.html">Beans</a></p>
+            <p><a href="gallery.html">Gallery</a> | <a href="about.html">About Us</a> | <a href="contact.html">Contact</a></p>
+        </div>
+        <p class="copyright">&copy; 2026 NITIBREW Cafe. Developed by Humphrey Derek C. Libayao</p>
+    </footer>
+    <script src="js/gallery.js"></script>
+
+</body>
+</html>

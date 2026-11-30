@@ -15,7 +15,7 @@
             <p>NITIBREW</p>
         </a>
 
-        <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>   
+        <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>                                             
         <nav id="main-nav">
             <a href="index.html">Home</a>
             <a href="menu.html" class="active">Menu</a>
@@ -404,13 +404,27 @@
 
                 <h3>How do you want to pay?</h3>
                 <label class="choice">
-                    <input type="radio" name="payment" value="Cash" checked>
+                    <input type="radio" name="payment" value="Cash" checked onclick="showPayment()">
                     Cash
                 </label>
                 <label class="choice">
-                    <input type="radio" name="payment" value="GCash">
+                    <input type="radio" name="payment" value="GCash" onclick="showPayment()">
                     GCash
                 </label>
+                <label class="choice">
+                    <input type="radio" name="payment" value="Maya" onclick="showPayment()">
+                    Maya
+                </label>
+                <div id="pay-box">
+                    <p>Please send <strong id="pay-amount">₱0</strong> to:</p>
+                    <p>
+                        <strong id="pay-method"></strong> number: <strong id="pay-number"></strong><br>
+                        Account name: <strong id="pay-name"></strong>
+                    </p>
+                    <label>Reference number (from your receipt)</label>
+                    <input type="text" id="customer-ref">
+                    <p>We check your reference number in our app before we prepare your order.</p>
+                </div>
 
                 <button class="btn" onclick="placeOrder()">Place Order</button>
             </div>
