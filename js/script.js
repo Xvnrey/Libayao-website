@@ -1,75 +1,38 @@
+var cart = [];
+
 var accountName = "NITIBREW Cafe";
 var gcashNumber = "0935 564 2238";
 var mayaNumber = "0935 564 2238";
 
-var cart = [];
-
-function show(id) {
-    document.getElementById(id).style.display = "block";
-}
-
-function hide(id) {
-    document.getElementById(id).style.display = "none";
-}
-
-function setText(id, text) {
-    document.getElementById(id).innerHTML = text;
-}
-
-function getValue(id) {
-    return document.getElementById(id).value;
-}
-
-function getChoice(name) {
-    return document.querySelector("input[name='" + name + "']:checked").value;
-}
-
-function findItem(name) {
+function addToCart(name, price) {
     for (var i = 0; i < cart.length; i++) {
         if (cart[i].name == name) {
-            return i;
+            cart[i].qty = cart[i].qty + 1;
+            showCart();
+            return;
         }
     }
-    return -1;
-}
-
-function getTotal() {
-    var total = 0;
-    for (var i = 0; i < cart.length; i++) {
-        total = total + cart[i].price * cart[i].qty;
-    }
-    return total;
-}
-
-function addToCart(name, price) {
-    var place = findItem(name);
-
-    if (place == -1) {
-        cart.push({ name: name, price: price, qty: 1 });
-    } else {
-        cart[place].qty = cart[place].qty + 1;
-    }
-
+    cart.push({ name: name, price: price, qty: 1 });
     showCart();
 }
 
-function changeQty(place, change) {
-    cart[place].qty = cart[place].qty + change;
-
-    if (cart[place].qty <= 0) {
-        cart.splice(place, 1);
+function changeQty(index, change) {
+    cart[index].qty = cart[index].qty + change;
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
     }
-
     showCart();
 }
 
 function showCart() {
     var list = "";
     var mini = "";
+    var total = 0;
     var count = 0;
 
     for (var i = 0; i < cart.length; i++) {
         var item = cart[i];
+        total = total + item.price * item.qty;
         count = count + item.qty;
 
         list = list + "<div class='cart-item'>";
@@ -78,13 +41,10 @@ function showCart() {
         list = list + "<button onclick='changeQty(" + i + ", -1)'>-</button> ";
         list = list + item.qty + " ";
         list = list + "<button onclick='changeQty(" + i + ", 1)'>+</button>";
-        list = list + "</span>";
-        list = list + "</div>";
+        list = list + "</span></div>";
 
         mini = mini + "<p>" + item.qty + " x " + item.name + " - ₱" + (item.price * item.qty) + "</p>";
     }
-
-    var total = getTotal();
 
     if (cart.length == 0) {
         list = "<p>Your cart is empty. Add something from the menu!</p>";
@@ -93,11 +53,11 @@ function showCart() {
         mini = mini + "<p><strong>Total: ₱" + total + "</strong></p>";
     }
 
-    setText("cart-items", list);
-    setText("mini-cart", mini);
-    setText("cart-total", "₱" + total);
-    setText("cart-count", count);
-    setText("pay-amount", "₱" + total);
+    document.getElementById("cart-items").innerHTML = list;
+    document.getElementById("mini-cart").innerHTML = mini;
+    document.getElementById("cart-total").innerHTML = "₱" + total;
+    document.getElementById("cart-count").innerHTML = count;
+    document.getElementById("pay-amount").innerHTML = "₱" + total;
 }
 
 function showCheckout() {
@@ -105,44 +65,42 @@ function showCheckout() {
         alert("Your cart is empty. Please add something first.");
         return;
     }
-    show("checkout");
+    document.getElementById("checkout").style.display = "block";
     document.getElementById("checkout").scrollIntoView();
 }
 
 function showAddress() {
-    if (getChoice("delivery") == "Delivery") {
-        show("address-box");
+    var delivery = document.querySelector("input[name='delivery']:checked").value;
+    if (delivery == "Delivery") {
+        document.getElementById("address-box").style.display = "block";
     } else {
-        hide("address-box");
+        document.getElementById("address-box").style.display = "none";
     }
 }
 
 function showPayment() {
-    var payment = getChoice("payment");
-
+    var payment = document.querySelector("input[name='payment']:checked").value;
     if (payment == "Cash") {
-        hide("pay-box");
+        document.getElementById("pay-box").style.display = "none";
         return;
     }
-
-    show("pay-box");
-    setText("pay-method", payment);
-    setText("pay-name", accountName);
-
+    document.getElementById("pay-box").style.display = "block";
+    document.getElementById("pay-method").innerHTML = payment;
+    document.getElementById("pay-name").innerHTML = accountName;
     if (payment == "GCash") {
-        setText("pay-number", gcashNumber);
+        document.getElementById("pay-number").innerHTML = gcashNumber;
     } else {
-        setText("pay-number", mayaNumber);
+        document.getElementById("pay-number").innerHTML = mayaNumber;
     }
 }
 
 function placeOrder() {
-    var name = getValue("customer-name");
-    var phone = getValue("customer-phone");
-    var address = getValue("customer-address");
-    var reference = getValue("customer-ref");
-    var delivery = getChoice("delivery");
-    var payment = getChoice("payment");
+    var name = document.getElementById("customer-name").value;
+    var phone = document.getElementById("customer-phone").value;
+    var address = document.getElementById("customer-address").value;
+    var reference = document.getElementById("customer-ref").value;
+    var delivery = document.querySelector("input[name='delivery']:checked").value;
+    var payment = document.querySelector("input[name='payment']:checked").value;
 
     if (name == "" || phone == "") {
         alert("Please type your name and phone number.");
@@ -158,20 +116,20 @@ function placeOrder() {
     }
 
     var message = "Thank you, " + name + "!\n\nYour order:\n";
+    var total = 0;
     for (var i = 0; i < cart.length; i++) {
         message = message + cart[i].qty + " x " + cart[i].name + "\n";
+        total = total + cart[i].price * cart[i].qty;
     }
-    message = message + "\nTotal: ₱" + getTotal();
-    message = message + "\nGet it by: " + delivery;
+    message = message + "\nTotal: ₱" + total + "\nGet it by: " + delivery;
     if (delivery == "Delivery") {
         message = message + "\nAddress: " + address;
     }
-    message = message + "\nPayment: " + payment;
+    message = message + "\nPayment: " + payment + "\nPhone: " + phone;
     if (payment != "Cash") {
         message = message + "\nReference no.: " + reference;
         message = message + "\n(We will check your payment before we prepare your order.)";
     }
-    message = message + "\nPhone: " + phone;
     alert(message);
 
     cart = [];
@@ -179,7 +137,7 @@ function placeOrder() {
     document.getElementById("customer-phone").value = "";
     document.getElementById("customer-address").value = "";
     document.getElementById("customer-ref").value = "";
-    hide("checkout");
+    document.getElementById("checkout").style.display = "none";
     showCart();
 }
 

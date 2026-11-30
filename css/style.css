@@ -10,27 +10,17 @@
    Fonts: Merriweather (headings), Poppins (body)
    ============================================ */
 
-:root {
-    --brown: #3B2314;
-    --red: #A63A28;
-    --gold: #D9A441;
-    --green: #3F5E3A;
-    --white: #FFFAF3;
-    --cream: #F4E8D3;
-    --black: #222222;
-}
-
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 body {
     margin: 0;
-    background-color: var(--cream);
-    color: var(--black);
+    background-color: #F4E8D3;
+    color: #222222;
     font-family: "Poppins", Arial, sans-serif;
     line-height: 1.6;
 }
 
-h1, h2, h3 { font-family: "Merriweather", Georgia, serif; color: var(--brown); }
+h1, h2, h3 { font-family: "Merriweather", Georgia, serif; color: #3B2314; }
 
 h2::after {
     content: "—— ◆ ——";
@@ -38,7 +28,7 @@ h2::after {
     margin-top: 8px;
     font-size: 14px;
     letter-spacing: 3px;
-    color: var(--gold);
+    color: #D9A441;
 }
 
 section { padding: 70px 5%; }
@@ -48,8 +38,8 @@ button { font-family: inherit; cursor: pointer; }
 blockquote {
     margin: 25px 0;
     padding-left: 15px;
-    border-left: 5px solid var(--green);
-    color: var(--brown);
+    border-left: 5px solid #3F5E3A;
+    color: #3B2314;
     font-style: italic;
 }
 
@@ -62,14 +52,14 @@ header {
     align-items: center;
     flex-wrap: wrap;
     padding: 12px 5%;
-    background-color: var(--brown);
+    background-color: #3B2314;
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: var(--white);
+    color: #FFFAF3;
     font-family: "Merriweather", Georgia, serif;
     font-size: 22px;
     text-decoration: none;
@@ -82,34 +72,34 @@ header {
     height: 56px;
     border-radius: 50%;
     object-fit: contain;
-    background-color: var(--white);
-    border: 3px solid var(--gold);
+    background-color: #FFFAF3;
+    border: 3px solid #D9A441;
 }
 
 nav a {
     display: inline-block;
     margin: 5px 10px;
-    color: var(--white);
+    color: #FFFAF3;
     text-decoration: none;
     border-bottom: 2px solid transparent;
 }
 
 nav a:hover,
-nav a.active { border-bottom: 2px solid var(--gold); }
+nav a.active { border-bottom: 2px solid #D9A441; }
 
 .menu-toggle {
     display: none;
     padding: 2px 12px;
-    border: 2px solid var(--white);
+    border: 2px solid #FFFAF3;
     border-radius: 8px;
     background: none;
-    color: var(--white);
+    color: #FFFAF3;
     font-size: 24px;
 }
 
 .pattern-band {
     height: 48px;
-    background-color: var(--brown);
+    background-color: #3B2314;
     background-image: url("../images/pattern.png");
     background-size: 96px 48px;
     background-repeat: repeat-x;
@@ -125,15 +115,15 @@ nav a.active { border-bottom: 2px solid var(--gold); }
     transition: 0.3s;
 }
 
-.btn { background-color: var(--red); color: var(--white); border: 2px solid var(--red); }
+.btn { background-color: #A63A28; color: #FFFAF3; border: 2px solid #A63A28; }
 
-.btn-outline { color: var(--white); border: 2px solid var(--white); }
+.btn-outline { color: #FFFAF3; border: 2px solid #FFFAF3; }
 
 .btn:hover,
 .btn-outline:hover {
-    background-color: var(--gold);
-    border-color: var(--gold);
-    color: var(--brown);
+    background-color: #D9A441;
+    border-color: #D9A441;
+    color: #3B2314;
     transform: translateY(-3px);
 }
 
@@ -141,12 +131,12 @@ nav a.active { border-bottom: 2px solid var(--gold); }
 .page-title {
     position: relative;
     z-index: 0;
-    background-color: var(--brown);
-    color: var(--white);
+    background-color: #3B2314;
+    color: #FFFAF3;
 }
 
 .hero h1,
-.page-title h1 { margin: 0 0 10px; color: var(--white); }
+.page-title h1 { margin: 0 0 10px; color: #FFFAF3; }
 
 .bg {
     position: absolute;
@@ -185,7 +175,7 @@ nav a.active { border-bottom: 2px solid var(--gold); }
     display: inline-block;
     margin: 0 0 15px;
     padding-bottom: 4px;
-    border-bottom: 2px solid var(--gold);
+    border-bottom: 2px solid #D9A441;
     font-size: 13px;
     letter-spacing: 3px;
     animation: fadeIn 1.5s both;
@@ -208,7 +198,7 @@ nav a.active { border-bottom: 2px solid var(--gold); }
 
 .light,
 .split,
-.cart { background-color: var(--white); }
+.cart { background-color: #FFFAF3; }
 
 .split {
     display: flex;
@@ -227,19 +217,18 @@ nav a.active { border-bottom: 2px solid var(--gold); }
     height: 320px;
     box-sizing: border-box;
     object-fit: cover;
-    border: 6px solid var(--brown);
-    box-shadow: 12px 12px 0 var(--red);
+    border: 6px solid #3B2314;
+    box-shadow: 12px 12px 0 #A63A28;
+    cursor: pointer;
 }
 
-.clickable { cursor: pointer; }
+.green { background-color: #3F5E3A; text-align: center; }
 
-.green { background-color: var(--green); text-align: center; }
+.green h2 { color: #FFFAF3; }
 
-.green h2 { color: var(--white); }
+.banner { background-color: #A63A28; color: #FFFAF3; text-align: center; }
 
-.banner { background-color: var(--red); color: var(--white); text-align: center; }
-
-.banner h2 { color: var(--white); }
+.banner h2 { color: #FFFAF3; }
 
 .banner p { margin: 0 0 10px; }
 
@@ -256,8 +245,8 @@ nav a.active { border-bottom: 2px solid var(--gold); }
 .feature {
     flex: 1 1 220px;
     padding: 25px;
-    background-color: var(--white);
-    border-top: 6px solid var(--red);
+    background-color: #FFFAF3;
+    border-top: 6px solid #A63A28;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     transition: 0.3s;
@@ -267,9 +256,9 @@ nav a.active { border-bottom: 2px solid var(--gold); }
 
 .feature h3 { margin-top: 0; }
 
-.feature a { color: var(--red); text-decoration: none; }
+.feature a { color: #A63A28; text-decoration: none; }
 
-.feature a:hover { color: var(--gold); }
+.feature a:hover { color: #D9A441; }
 
 .feature img {
     display: block;
@@ -280,7 +269,7 @@ nav a.active { border-bottom: 2px solid var(--gold); }
     border-radius: 8px;
 }
 
-.light .feature { background-color: var(--cream); }
+.light .feature { background-color: #F4E8D3; }
 
 .more { margin-top: 30px; }
 
@@ -288,7 +277,7 @@ nav a.active { border-bottom: 2px solid var(--gold); }
     max-width: 800px;
     margin-bottom: 35px;
     padding-left: 20px;
-    border-left: 4px solid var(--gold);
+    border-left: 4px solid #D9A441;
 }
 
 .story-block h3 { margin: 0 0 5px; }
@@ -300,25 +289,25 @@ footer {
     flex-wrap: wrap;
     gap: 30px;
     padding: 50px 5% 30px;
-    background-color: var(--brown);
-    color: var(--white);
+    background-color: #3B2314;
+    color: #FFFAF3;
 }
 
 footer div { flex: 1 1 220px; }
 
-footer h3 { margin-top: 0; color: var(--white); }
+footer h3 { margin-top: 0; color: #FFFAF3; }
 
 footer p { margin: 5px 0; }
 
-footer a { color: var(--white); }
+footer a { color: #FFFAF3; }
 
-footer a:hover { color: var(--gold); }
+footer a:hover { color: #D9A441; }
 
 .copyright {
     width: 100%;
     margin-top: 20px;
     padding-top: 20px;
-    border-top: 1px solid var(--red);
+    border-top: 1px solid #A63A28;
     text-align: center;
     font-size: 14px;
 }
@@ -333,7 +322,7 @@ footer a:hover { color: var(--gold); }
 .product {
     position: relative;
     width: 250px;
-    background-color: var(--white);
+    background-color: #FFFAF3;
     border-radius: 12px;
     overflow: hidden;
 }
@@ -347,7 +336,7 @@ footer a:hover { color: var(--gold); }
 
 .product h3 { margin: 15px 15px 5px; font-size: 17px; }
 
-.price { display: block; margin: 0 15px 15px; color: var(--red); }
+.price { display: block; margin: 0 15px 15px; color: #A63A28; }
 
 .details {
     position: absolute;
@@ -363,7 +352,7 @@ footer a:hover { color: var(--gold); }
     align-items: center;
     gap: 12px;
     background-color: rgba(59, 35, 20, 0.9);
-    color: var(--white);
+    color: #FFFAF3;
     text-align: center;
     opacity: 0;
     transition: opacity 0.3s;
@@ -374,7 +363,7 @@ footer a:hover { color: var(--gold); }
 .product:hover .details { opacity: 1; }
 
 .add-btn,
-.cart-btn { background-color: var(--red); color: var(--white); }
+.cart-btn { background-color: #A63A28; color: #FFFAF3; }
 
 .add-btn { padding: 8px 16px; border: none; border-radius: 20px; }
 
@@ -396,8 +385,8 @@ footer a:hover { color: var(--gold); }
     box-sizing: border-box;
     padding: 12px 15px;
     border-radius: 12px;
-    background-color: var(--white);
-    color: var(--black);
+    background-color: #FFFAF3;
+    color: #222222;
     font-size: 14px;
     text-align: left;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -410,7 +399,7 @@ footer a:hover { color: var(--gold); }
     justify-content: space-between;
     max-width: 500px;
     padding: 10px 0;
-    border-bottom: 1px solid var(--cream);
+    border-bottom: 1px solid #F4E8D3;
 }
 
 .checkout { display: none; max-width: 500px; }
@@ -426,8 +415,8 @@ footer a:hover { color: var(--gold); }
     display: none;
     margin: 15px 0;
     padding: 5px 15px 15px;
-    border-left: 5px solid var(--gold);
-    background-color: var(--cream);
+    border-left: 5px solid #D9A441;
+    background-color: #F4E8D3;
 }
 
 .map {
@@ -447,14 +436,14 @@ footer a:hover { color: var(--gold); }
 
 .filter-btn {
     padding: 8px 22px;
-    border: 1px solid var(--red);
+    border: 1px solid #A63A28;
     border-radius: 25px;
-    background-color: var(--white);
-    color: var(--brown);
+    background-color: #FFFAF3;
+    color: #3B2314;
     font-weight: 500;
 }
 
-.filter-btn.active { border-color: var(--brown); background-color: var(--brown); color: var(--white); }
+.filter-btn.active { border-color: #3B2314; background-color: #3B2314; color: #FFFAF3; }
 
 .gallery { display: flex; flex-wrap: wrap; gap: 20px; }
 
@@ -488,7 +477,7 @@ footer a:hover { color: var(--gold); }
     margin: 0;
     padding: 10px 15px;
     background-color: rgba(59, 35, 20, 0.85);
-    color: var(--white);
+    color: #FFFAF3;
     transform: translateY(100%);
     transition: transform 0.3s;
 }
@@ -501,7 +490,7 @@ footer a:hover { color: var(--gold); }
     right: 25px;
     border: none;
     background: none;
-    color: var(--white);
+    color: #FFFAF3;
     font-size: 30px;
 }
 
@@ -514,7 +503,7 @@ footer a:hover { color: var(--gold); }
         position: static;
         height: auto;
         background: none;
-        color: var(--black);
+        color: #222222;
         opacity: 1;
     }
 }
